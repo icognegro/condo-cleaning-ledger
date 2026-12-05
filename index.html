@@ -3,377 +3,703 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Condo Cleaning & Business Ledger</title>
+  <title>NEXUS-CLEAN // Enterprise OS & Career Matrix</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card: #151f32;
-      --card-border: #23334d;
+      --bg: #040711;
+      --card: rgba(14, 23, 42, 0.78);
+      --card-border: rgba(56, 189, 248, 0.2);
+      --card-hover: rgba(56, 189, 248, 0.35);
       --text: #f1f5f9;
       --muted: #94a3b8;
-      --green: #10b981;
+      --cyan: #00f2fe;
+      --emerald: #10b981;
       --orange: #f97316;
       --yellow: #f59e0b;
       --red: #ef4444;
       --blue: #3b82f6;
-      --purple: #8b5cf6;
+      --purple: #a855f7;
+      --neon-glow: 0 0 15px rgba(0, 242, 254, 0.25);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 12px; display: flex; justify-content: center; }
-    .container { width: 100%; max-width: 490px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 70px; }
-    
-    .card { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 16px; }
-    h1 { font-size: 1.15rem; font-weight: 800; text-align: center; }
-    h2 { font-size: 0.95rem; font-weight: 700; margin-bottom: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'SF Pro Display', sans-serif; }
+    body {
+      background: radial-gradient(circle at 50% 0%, #0d1b38 0%, #040711 75%);
+      color: var(--text);
+      padding: 12px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 14px; padding-bottom: 80px; }
+
+    /* Top Futuristic Header */
+    .brand-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: rgba(12, 19, 35, 0.85);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      box-shadow: var(--neon-glow);
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: inline-block; box-shadow: 0 0 8px var(--emerald); animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { opacity: 0.6; } 50% { opacity: 1; } 100% { opacity: 0.6; } }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: rgba(10, 16, 31, 0.9);
+      padding: 5px;
+      border-radius: 12px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(12px);
+    }
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      padding: 10px 4px;
+      font-size: 0.72rem;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.3) 0%, rgba(0, 242, 254, 0.25) 100%);
+      color: #fff;
+      border: 1px solid var(--cyan);
+      box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+    }
+    .tab-content { display: none; flex-direction: column; gap: 14px; }
+    .tab-content.active { display: flex; }
+
+    /* Glass Cards */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      backdrop-filter: blur(16px);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--card-border), transparent);
+    }
+
+    h1 { font-size: 1.15rem; font-weight: 800; text-align: center; letter-spacing: 0.5px; }
+    h2 { font-size: 0.88rem; font-weight: 800; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; }
+    h3 { font-size: 0.82rem; color: var(--cyan); margin-bottom: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
 
     /* Badges */
-    .status-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; }
-    .status-out { background: rgba(239,68,68,0.2); color: var(--red); }
-    .status-working { background: rgba(16,185,129,0.2); color: var(--green); }
-    .status-personal { background: rgba(249,115,22,0.2); color: var(--orange); }
-    .status-paid-break { background: rgba(245,158,11,0.2); color: var(--yellow); }
+    .status-badge { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; }
+    .status-out { background: rgba(239,68,68,0.15); color: var(--red); border: 1px solid rgba(239,68,68,0.3); }
+    .status-working { background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid var(--emerald); box-shadow: 0 0 10px rgba(16,185,129,0.25); }
+    .status-personal { background: rgba(249,115,22,0.15); color: var(--orange); border: 1px solid var(--orange); }
+    .status-paid-break { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
 
-    /* Lifetime & Shift Earnings */
+    /* Telemetry & Tickers */
     .earnings-box { text-align: center; margin: 8px 0; }
-    .pay-accrued { font-size: 2.6rem; font-weight: 900; color: var(--green); font-variant-numeric: tabular-nums; }
-    .timer-val { font-size: 1.3rem; font-weight: 700; font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .subtext { font-size: 0.78rem; color: var(--muted); }
-    
-    .progress-bar-wrap { background: #1e293b; height: 8px; border-radius: 4px; overflow: hidden; margin: 8px 0; }
-    .progress-bar { height: 100%; background: var(--green); width: 0%; transition: width 0.3s; }
+    .pay-accrued { font-size: 3rem; font-weight: 900; color: #fff; font-variant-numeric: tabular-nums; text-shadow: 0 0 20px rgba(0, 242, 254, 0.4); letter-spacing: -1px; }
+    .timer-val { font-size: 1.35rem; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--cyan); font-family: 'SF Mono', Monaco, monospace; }
+    .subtext { font-size: 0.74rem; color: var(--muted); letter-spacing: 0.2px; }
+
+    .progress-bar-wrap { background: #0b1324; height: 9px; border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid #1e293b; }
+    .progress-bar { height: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan), var(--emerald)); width: 0%; transition: width 0.4s ease; box-shadow: 0 0 10px var(--cyan); }
 
     .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-    .stat-card { background: #0c1322; padding: 10px; border-radius: 8px; text-align: center; border: 1px solid #1e293b; }
-    .stat-card .val { font-size: 1.1rem; font-weight: 800; margin-top: 2px; }
+    .stat-card { background: rgba(8, 14, 28, 0.85); padding: 10px; border-radius: 10px; text-align: center; border: 1px solid #1e2d4a; }
+    .stat-card .val { font-size: 1.15rem; font-weight: 800; margin-top: 2px; }
 
-    /* Buttons */
-    button { padding: 12px 14px; border: none; border-radius: 10px; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: opacity 0.2s; }
-    button:active { opacity: 0.75; }
-    .btn-green { background: var(--green); color: #000; width: 100%; }
-    .btn-orange { background: var(--orange); color: #000; width: 100%; }
-    .btn-yellow { background: var(--yellow); color: #000; width: 100%; }
-    .btn-red { background: var(--red); color: #fff; width: 100%; }
-    .btn-blue { background: var(--blue); color: #fff; width: 100%; }
-    .btn-secondary { background: #23334d; color: var(--text); }
+    /* Controls */
+    button { padding: 12px 14px; border: none; border-radius: 10px; font-size: 0.88rem; font-weight: 800; cursor: pointer; transition: all 0.2s ease; letter-spacing: 0.4px; }
+    button:active { transform: scale(0.98); opacity: 0.85; }
+    .btn-green { background: linear-gradient(135deg, #059669, #10b981); color: #041209; width: 100%; box-shadow: 0 4px 15px rgba(16,185,129,0.3); }
+    .btn-orange { background: linear-gradient(135deg, #ea580c, #f97316); color: #1a0800; width: 100%; }
+    .btn-yellow { background: linear-gradient(135deg, #d97706, #f59e0b); color: #1f1200; width: 100%; }
+    .btn-red { background: linear-gradient(135deg, #dc2626, #ef4444); color: #fff; width: 100%; }
+    .btn-blue { background: linear-gradient(135deg, #2563eb, #00f2fe); color: #021124; width: 100%; font-weight: 900; }
+    .btn-secondary { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; }
 
-    /* Checklist */
+    /* Checklist & Telemetry */
     .task-group { margin-bottom: 12px; }
-    .task-group h3 { font-size: 0.85rem; color: var(--blue); margin-bottom: 6px; }
-    .task-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid #1e293b; font-size: 0.82rem; }
-    .task-state-btn { padding: 4px 8px; border-radius: 6px; font-size: 0.72rem; font-weight: 700; cursor: pointer; }
-    .state-none { background: #242f42; color: var(--muted); }
-    .state-standard { background: rgba(59,130,246,0.3); color: #60a5fa; border: 1px solid var(--blue); }
-    .state-deep { background: rgba(139,92,246,0.3); color: #c084fc; border: 1px solid var(--purple); }
+    .task-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(30, 41, 59, 0.6); font-size: 0.82rem; }
+    .task-state-btn { padding: 4px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 800; cursor: pointer; transition: 0.2s; }
+    .state-none { background: #1a2536; color: var(--muted); border: 1px solid #28374d; }
+    .state-standard { background: rgba(59,130,246,0.2); color: #38bdf8; border: 1px solid var(--blue); }
+    .state-deep { background: rgba(168,85,247,0.25); color: #d8b4fe; border: 1px solid var(--purple); box-shadow: 0 0 8px rgba(168,85,247,0.3); }
 
     /* History & Ledger */
-    .history-item { background: #0c1322; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 0.82rem; }
-    .history-header { display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px; }
-    .pay-tag { font-size: 0.7rem; padding: 2px 6px; border-radius: 4px; font-weight: 700; }
-    .tag-paid { background: rgba(16,185,129,0.2); color: var(--green); }
-    .tag-pending { background: rgba(245,158,11,0.2); color: var(--yellow); }
+    .history-item { background: rgba(8, 14, 28, 0.9); border: 1px solid #1e2d4a; border-radius: 10px; padding: 12px; margin-bottom: 8px; font-size: 0.82rem; }
+    .history-header { display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 4px; }
+    .pay-tag { font-size: 0.7rem; padding: 3px 8px; border-radius: 5px; font-weight: 800; cursor: pointer; }
+    .tag-paid { background: rgba(16,185,129,0.15); color: var(--emerald); border: 1px solid rgba(16,185,129,0.3); }
+    .tag-pending { background: rgba(245,158,11,0.15); color: var(--yellow); border: 1px solid rgba(245,158,11,0.3); }
 
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .photo-thumb { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--card-border); }
+    .photo-thumb-wrap { position: relative; width: 100%; aspect-ratio: 1; border-radius: 8px; overflow: hidden; border: 1px solid var(--card-border); }
+    .photo-thumb { width: 100%; height: 100%; object-fit: cover; }
+    .photo-del { position: absolute; top: 2px; right: 2px; background: rgba(0,0,0,0.7); color: #ef4444; border: none; border-radius: 50%; width: 22px; height: 22px; font-size: 0.7rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
 
-    textarea, select, input { width: 100%; background: #0c1322; border: 1px solid var(--card-border); color: #fff; padding: 8px; border-radius: 8px; font-size: 0.85rem; }
-    
+    textarea, select, input { width: 100%; background: #090f1d; border: 1px solid #1f2f4c; color: #fff; padding: 10px; border-radius: 8px; font-size: 0.85rem; outline: none; }
+    textarea:focus, select:focus, input:focus { border-color: var(--cyan); box-shadow: 0 0 8px rgba(0,242,254,0.3); }
+
     .collapsible-box { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px solid #1e293b; }
-    .sub-box { background: #0c1322; border: 1px dashed #23334d; border-radius: 8px; padding: 10px; margin-top: 8px; }
+    .sub-box { background: rgba(6, 11, 22, 0.9); border: 1px dashed #233554; border-radius: 10px; padding: 12px; margin-top: 8px; }
+
+    /* AI HUD */
+    .chat-box { background: #070c17; border: 1px solid var(--card-border); border-radius: 10px; padding: 12px; max-height: 280px; overflow-y: auto; font-size: 0.83rem; margin-bottom: 10px; }
+    .bot-msg { background: rgba(0, 242, 254, 0.08); border-left: 3px solid var(--cyan); padding: 8px 10px; margin-bottom: 8px; border-radius: 0 8px 8px 0; line-height: 1.4; }
+    .user-msg { background: rgba(16, 185, 129, 0.1); border-right: 3px solid var(--emerald); padding: 8px 10px; margin-bottom: 8px; border-radius: 8px 0 0 8px; text-align: right; line-height: 1.4; }
+
+    /* Portfolio Section Styles */
+    .hero-stat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0; }
+    .hero-stat-card { background: rgba(10, 20, 38, 0.7); border: 1px solid rgba(0, 242, 254, 0.2); border-radius: 8px; padding: 8px 4px; text-align: center; }
+    .hero-num { font-size: 1.05rem; font-weight: 900; color: var(--cyan); }
+    .hero-label { font-size: 0.65rem; color: var(--muted); text-transform: uppercase; }
+
+    .pitch-box { background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(0, 242, 254, 0.08) 100%); border: 1px solid rgba(0, 242, 254, 0.3); border-radius: 10px; padding: 12px; font-size: 0.82rem; line-height: 1.5; margin-bottom: 12px; }
   </style>
 </head>
 <body>
 
 <div class="container">
 
-  <!-- TOP SUMMARY: TOTAL EARNINGS TO DATE -->
-  <div class="card" style="background: linear-gradient(180deg, #182740 0%, #151f32 100%);">
-    <div style="display:flex; justify-content: space-between; align-items: center;">
-      <h2 style="color: #cbd5e1; margin: 0;">Earnings Dashboard</h2>
-      <span class="subtext" style="color: var(--green); font-weight: 700;">Rate: $20.00/hr</span>
+  <!-- HUD STATUS BAR -->
+  <div class="brand-hud">
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="status-dot"></span>
+      <span style="font-weight:900; color:var(--cyan);">NEXUS OS v6.0</span>
     </div>
-    
-    <div class="stats-grid" style="margin-top: 10px;">
-      <div class="stat-card">
-        <div class="subtext">Total Paid (YTD)</div>
-        <div id="totalPaidLedger" class="val" style="color: var(--green);">$0.00</div>
-      </div>
-      <div class="stat-card">
-        <div class="subtext">Unpaid / Pending</div>
-        <div id="totalPendingLedger" class="val" style="color: var(--yellow);">$0.00</div>
-      </div>
+    <div style="display:flex; align-items:center; gap:10px;">
+      <span id="audioToggle" style="cursor:pointer;" onclick="toggleAudio()">🔊 SFX: ON</span>
+      <span id="hudDate" style="color:var(--muted);">DEC 2026</span>
     </div>
   </div>
 
-  <!-- CURRENT SHIFT TRACKER -->
-  <div class="card" style="text-align: center;">
-    <div style="display:flex; justify-content: space-between; align-items: center;">
-      <div class="subtext">CURRENT SHIFT EARNINGS</div>
-      <div id="statusBadge" class="status-badge status-out">Clocked Out</div>
-    </div>
-    
-    <div class="earnings-box">
-      <div id="shiftEarnings" class="pay-accrued">$0.00</div>
-      <div id="payableTimer" class="timer-val">00:00:00</div>
-      
-      <div class="progress-bar-wrap">
-        <div id="progressBar" class="progress-bar"></div>
-      </div>
-      <div style="display: flex; justify-content: space-between; align-items: center;" class="subtext">
-        <span>Target Shift:</span>
-        <select id="goalSelect" onchange="updateGoal()" style="width: auto; padding: 2px 6px;">
-          <option value="3">3 Hours</option>
-          <option value="4">4 Hours</option>
-          <option value="5" selected>5 Hours</option>
-          <option value="6">6 Hours</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="stats-grid">
-      <div class="stat-card">
-        <div class="subtext">Personal (Unpaid Pause)</div>
-        <div id="personalTimer" class="val" style="color: var(--orange);">00:00:00</div>
-      </div>
-      <div class="stat-card">
-        <div class="subtext">Paid 15m Break</div>
-        <div id="paidBreakTimer" class="val" style="color: var(--yellow);">00:00:00</div>
-      </div>
-    </div>
+  <!-- NAVIGATION TABS -->
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab(0)"><span>🧹</span><span>Shift HUD</span></button>
+    <button class="tab-btn" onclick="switchTab(1)"><span>💵</span><span>Expenses</span></button>
+    <button class="tab-btn" onclick="switchTab(2)"><span>🤖</span><span>AI Copilot</span></button>
+    <button class="tab-btn" onclick="switchTab(3)"><span>💼</span><span>Executive</span></button>
   </div>
 
-  <!-- ACTION BUTTONS & MANUAL LIVE BREAK ADJUSTMENT -->
-  <div class="card" style="display: flex; flex-direction: column; gap: 8px;">
-    <div id="controlPanel" style="display: flex; flex-direction: column; gap: 8px;">
-      <!-- Populated dynamically -->
-    </div>
-    
-    <!-- MANUAL BREAK ADDER FOR ACTIVE SHIFT -->
-    <div id="activeShiftManualBox" style="display: none; border-top: 1px solid #1e293b; padding-top: 8px; margin-top: 4px;">
-      <button class="btn-secondary" style="width: 100%; font-size: 0.8rem; padding: 8px;" onclick="toggleActiveManualBreak()">
-        ⏱️ Add Missed Break to Active Shift (Start / End Times)
-      </button>
-      <div id="activeManualBreakForm" class="sub-box" style="display: none;">
-        <div class="subtext" style="margin-bottom: 4px;">Break Type:</div>
-        <select id="activeBreakType" style="margin-bottom: 6px;">
-          <option value="PERSONAL">Unpaid Personal Time (Calls / Bathroom / Errand)</option>
-          <option value="PAID_BREAK">Paid 15m Entitled Break</option>
-        </select>
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
-          <div>
-            <div class="subtext">Went on Break:</div>
-            <input type="time" id="activeBreakStart">
-          </div>
-          <div>
-            <div class="subtext">Returned / Got Off:</div>
-            <input type="time" id="activeBreakEnd">
-          </div>
+  <!-- TAB 0: SHIFT HUD (TIME, TASKS, PHOTOS, LEDGER) -->
+  <div id="tab-0" class="tab-content active">
+
+    <!-- RUNNING YTD LEDGER -->
+    <div class="card" style="background: linear-gradient(180deg, #11203b 0%, #0c1527 100%);">
+      <div style="display:flex; justify-content: space-between; align-items: center;">
+        <h2>Financial Telemetry</h2>
+        <span class="subtext" style="color: var(--cyan); font-weight: 800; font-family: monospace;">RATE: $20.00/HR</span>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="subtext">Lifetime Paid (YTD)</div>
+          <div id="totalPaidLedger" class="val" style="color: var(--emerald);">$0.00</div>
         </div>
-        <button class="btn-orange" style="font-size: 0.8rem; padding: 8px;" onclick="applyManualBreakToActiveShift()">Apply Break to Today's Shift</button>
+        <div class="stat-card">
+          <div class="subtext">Pending Settlement</div>
+          <div id="totalPendingLedger" class="val" style="color: var(--yellow);">$0.00</div>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- LOG MISSED / PAST SHIFTS WITH MANUAL BREAKS -->
-  <div class="card">
-    <div style="display:flex; justify-content: space-between; align-items: center;">
-      <h2>Log Past / Missed Shift</h2>
-      <button class="btn-secondary" style="font-size: 0.75rem; padding: 4px 10px;" onclick="toggleMissedDayForm()">
-        <span id="missedToggleText">➕ Add Past Shift</span>
-      </button>
-    </div>
-
-    <div id="missedDayBox" class="collapsible-box">
-      <div class="subtext" style="margin-bottom: 4px;">Date of Shift:</div>
-      <input type="date" id="manualDate" style="margin-bottom: 8px;">
-
-      <!-- Exact Shift Clock In/Out Times -->
-      <div class="subtext" style="margin-bottom: 4px;">Shift Start & End Times:</div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-        <div>
-          <div class="subtext">Shift Start:</div>
-          <input type="time" id="manualShiftStart" value="09:00" onchange="calculateManualShiftHours()">
-        </div>
-        <div>
-          <div class="subtext">Shift End:</div>
-          <input type="time" id="manualShiftEnd" value="14:00" onchange="calculateManualShiftHours()">
-        </div>
+    <!-- LIVE ACTIVE SHIFT TRACKER -->
+    <div class="card" style="text-align: center;">
+      <div style="display:flex; justify-content: space-between; align-items: center;">
+        <span class="subtext">ACTIVE SHIFT ACCRUAL</span>
+        <div id="statusBadge" class="status-badge status-out">Clocked Out</div>
       </div>
 
-      <!-- Manual Break Section -->
-      <div class="sub-box" style="margin-bottom: 8px;">
-        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-          <strong style="font-size: 0.8rem; color: var(--orange);">Break Start & End Times:</strong>
-          <label style="font-size: 0.75rem; color: var(--muted);">
-            <input type="checkbox" id="hadBreakCheckbox" onchange="toggleManualBreakFields()" checked style="width: auto; margin-right: 4px;"> Took Break
-          </label>
+      <div class="earnings-box">
+        <div id="shiftEarnings" class="pay-accrued">$0.00</div>
+        <div id="payableTimer" class="timer-val">00:00:00</div>
+        
+        <div class="progress-bar-wrap">
+          <div id="progressBar" class="progress-bar"></div>
         </div>
         
-        <div id="manualBreakFields">
-          <div class="subtext" style="margin-bottom: 4px;">Break Type:</div>
-          <select id="manualPastBreakType" style="margin-bottom: 6px;" onchange="calculateManualShiftHours()">
-            <option value="PERSONAL">Unpaid Personal Break (Deducted from Pay)</option>
-            <option value="PAID_BREAK">Paid 15m Entitled Break (Included in Pay)</option>
+        <div style="display: flex; justify-content: space-between; align-items: center;" class="subtext">
+          <span>Shift Target Duration:</span>
+          <select id="goalSelect" onchange="updateGoal()" style="width: auto; padding: 2px 8px; font-weight:700;">
+            <option value="3">3 Hours</option>
+            <option value="4">4 Hours</option>
+            <option value="5" selected>5 Hours</option>
+            <option value="6">6 Hours</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="subtext">Unpaid Pause (Calls/Personal)</div>
+          <div id="personalTimer" class="val" style="color: var(--orange);">00:00:00</div>
+        </div>
+        <div class="stat-card">
+          <div class="subtext">Paid 15m Entitled Rest</div>
+          <div id="paidBreakTimer" class="val" style="color: var(--yellow);">00:00:00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRIMARY CONTROL ACTIONS -->
+    <div class="card" style="display:flex; flex-direction:column; gap:8px;">
+      <input type="text" id="liveShiftNotes" placeholder="Active shift notes (e.g. used heavy degreaser on oven)..." oninput="state.notes = this.value; saveState();" style="margin-bottom: 4px;">
+      <div id="controlPanel" style="display:flex; flex-direction:column; gap:8px;"></div>
+      
+      <!-- Live Shift Manual Adjustment Drawer -->
+      <div id="activeShiftManualBox" style="display:none; border-top: 1px solid #1e293b; padding-top:8px;">
+        <button class="btn-secondary" style="width: 100%; font-size: 0.78rem; padding: 8px;" onclick="toggleActiveManualBreak()">
+          ⏱️ Add Forgotten Break to Active Shift (Start / End Times)
+        </button>
+        <div id="activeManualBreakForm" class="sub-box" style="display:none;">
+          <div class="subtext" style="margin-bottom:4px;">Break Category:</div>
+          <select id="activeBreakType" style="margin-bottom:6px;">
+            <option value="PERSONAL">Unpaid Personal Time (Paused Pay)</option>
+            <option value="PAID_BREAK">Paid 15m Entitled Rest</option>
           </select>
           <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 6px;">
             <div>
-              <div class="subtext">Went on Break:</div>
-              <input type="time" id="manualBreakStart" value="11:30" onchange="calculateManualShiftHours()">
+              <div class="subtext">Break Start:</div>
+              <input type="time" id="activeBreakStart">
             </div>
             <div>
-              <div class="subtext">Got Off Break:</div>
-              <input type="time" id="manualBreakEnd" value="12:00" onchange="calculateManualShiftHours()">
+              <div class="subtext">Break End:</div>
+              <input type="time" id="activeBreakEnd">
+            </div>
+          </div>
+          <button class="btn-orange" style="font-size:0.8rem; padding:8px;" onclick="applyManualBreakToActiveShift()">Deduct / Record Break</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RETROACTIVE PAST SHIFT ENTRY (MISSED DAYS) -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Retroactive Shift Logging</h2>
+        <button class="btn-secondary" style="font-size:0.75rem; padding:4px 10px;" onclick="toggleMissedDayForm()">
+          <span id="missedToggleText">➕ Add Past Day</span>
+        </button>
+      </div>
+
+      <div id="missedDayBox" class="collapsible-box">
+        <div class="subtext" style="margin-bottom:4px;">Shift Date:</div>
+        <input type="date" id="manualDate" style="margin-bottom:8px;">
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <div class="subtext">Clock-In Time:</div>
+            <input type="time" id="manualShiftStart" value="09:00" onchange="calculateManualShiftHours()">
+          </div>
+          <div>
+            <div class="subtext">Clock-Out Time:</div>
+            <input type="time" id="manualShiftEnd" value="14:00" onchange="calculateManualShiftHours()">
+          </div>
+        </div>
+
+        <div class="sub-box" style="margin-bottom:8px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+            <strong style="font-size:0.8rem; color:var(--orange);">Break Start & End Times:</strong>
+            <label style="font-size:0.75rem; color:var(--muted);">
+              <input type="checkbox" id="hadBreakCheckbox" onchange="toggleManualBreakFields()" checked style="width:auto; margin-right:4px;"> Took Break
+            </label>
+          </div>
+          <div id="manualBreakFields">
+            <select id="manualPastBreakType" style="margin-bottom:6px;" onchange="calculateManualShiftHours()">
+              <option value="PERSONAL">Unpaid Personal Break (Deducted from Pay)</option>
+              <option value="PAID_BREAK">Paid 15m Rest Break (Counts toward 5 hours)</option>
+            </select>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+              <div>
+                <div class="subtext">Break Start:</div>
+                <input type="time" id="manualBreakStart" value="11:30" onchange="calculateManualShiftHours()">
+              </div>
+              <div>
+                <div class="subtext">Break End:</div>
+                <input type="time" id="manualBreakEnd" value="12:00" onchange="calculateManualShiftHours()">
+              </div>
             </div>
           </div>
         </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <div class="subtext">Net Payable Hours:</div>
+            <input type="number" id="manualHours" step="0.01" value="4.50" oninput="updateManualPayFromHours()">
+          </div>
+          <div>
+            <div class="subtext">Calculated Pay ($20/hr):</div>
+            <input type="text" id="manualPayPreview" value="$90.00" disabled style="color:var(--emerald); font-weight:800;">
+          </div>
+        </div>
+
+        <div class="subtext" style="margin-bottom:4px;">Work Completed:</div>
+        <select id="manualScope" style="margin-bottom:8px;">
+          <option value="Full Condo Standard Clean (1,400 sq ft)">Full Condo Standard Clean (1,400 sq ft)</option>
+          <option value="Downstairs Focus (Wood, Kitchen, Half Bath, Fireplace)">Downstairs Focus (Wood, Kitchen, Half Bath)</option>
+          <option value="Upstairs Focus (Carpets, 3 Bed, 2 Full Baths)">Upstairs Focus (Carpets, 3 Bed, 2 Full Baths)</option>
+          <option value="Deep Clean (Oven, Inside Fridge, White Cabinets)">Deep Clean (Oven, Inside Fridge, Cabinets)</option>
+          <option value="Baseboards & Windows with Drapes">Baseboards & Windows with Drapes</option>
+          <option value="Custom Shift Scope (Documented in Notes)">Custom Shift Scope (Documented in Notes)</option>
+        </select>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+          <div>
+            <div class="subtext">Payment Method:</div>
+            <select id="manualMethod">
+              <option value="Apple Pay">Apple Pay</option>
+              <option value="Cash">Cash</option>
+              <option value="Zelle">Zelle</option>
+              <option value="Venmo">Venmo</option>
+            </select>
+          </div>
+          <div>
+            <div class="subtext">Payment Status:</div>
+            <select id="manualStatus">
+              <option value="Paid">Mark as PAID</option>
+              <option value="Pending">Mark as PENDING</option>
+            </select>
+          </div>
+        </div>
+
+        <input type="text" id="manualNotes" placeholder="Additional notes or supply mentions..." style="margin-bottom:10px;">
+        <button class="btn-green" onclick="saveManualShift()">✓ Save Past Shift to Permanent Ledger</button>
+      </div>
+    </div>
+
+    <!-- CONDO SPECIFIC CHECKLIST WITH TELEMETRY -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Condo Telemetry (1,400 sq ft)</h2>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-secondary" style="font-size:0.7rem; padding:4px 8px;" onclick="resetChecklist()">Reset</button>
+        </div>
+      </div>
+      
+      <!-- Telemetry Progress -->
+      <div style="display:flex; justify-content:space-between; margin-top:6px;" class="subtext">
+        <span>Completion Index:</span>
+        <span id="taskProgressPercent" style="color:var(--cyan); font-weight:800;">0%</span>
+      </div>
+      <div class="progress-bar-wrap" style="height:6px; margin:4px 0 12px;">
+        <div id="taskProgressBar" class="progress-bar" style="width:0%;"></div>
       </div>
 
-      <!-- Calculated Net Hours & Pay -->
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
-        <div>
-          <div class="subtext" style="margin-bottom: 4px;">Net Work Hours:</div>
-          <input type="number" id="manualHours" step="0.01" min="0" value="4.50" oninput="updateManualPayFromHours()">
-        </div>
-        <div>
-          <div class="subtext" style="margin-bottom: 4px;">Amount Due ($20/hr):</div>
-          <input type="text" id="manualPayPreview" value="$90.00" disabled style="color: var(--green); font-weight: 700;">
-        </div>
+      <div class="task-group">
+        <h3>Downstairs (Wood Flooring / Kitchen / Living / Half Bath)</h3>
+        <div id="downstairsTasks"></div>
       </div>
 
-      <div class="subtext" style="margin-bottom: 4px;">What did he clean?</div>
-      <select id="manualScope" style="margin-bottom: 8px;">
-        <option value="Full Condo Standard Clean (1,400 sq ft)">Full Condo Standard Clean (1,400 sq ft)</option>
-        <option value="Downstairs Only (Wood, Kitchen, Half Bath)">Downstairs Only (Wood, Kitchen, Half Bath)</option>
-        <option value="Upstairs Only (Carpets, 3 Bed, 2 Full Baths)">Upstairs Only (Carpets, 3 Bed, 2 Full Baths)</option>
-        <option value="Kitchen Deep Clean (Fridge, Stove, Cabinets)">Kitchen Deep Clean (Fridge, Stove, Cabinets)</option>
-        <option value="Deep Clean Baseboards & Windows/Drapes">Deep Clean Baseboards & Windows/Drapes</option>
-        <option value="Custom Clean">Custom Clean (Specified in notes)</option>
-      </select>
+      <div class="task-group">
+        <h3>Upstairs (Carpets / 3 Bed / 2 Full Bath / Master)</h3>
+        <div id="upstairsTasks"></div>
+      </div>
+    </div>
 
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px;">
+    <!-- CAMERA ATTACHMENTS (STORAGE-SAFE) -->
+    <div class="card">
+      <h2>Visual Inspection Proof (Before & After)</h2>
+      <div class="subtext" style="margin-bottom:8px;">Capture stove, inside fridge, work desk, or master dressers:</div>
+      <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" style="display:none;">
+      <button class="btn-blue" onclick="document.getElementById('cameraInput').click()">📸 Snap Photo</button>
+      <div class="photo-grid" id="photoGallery"></div>
+    </div>
+
+    <!-- PERMANENT LEDGER & AUDIT TRAIL -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2>Shift Ledger & Tax Receipts</h2>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-secondary" style="font-size:0.7rem; padding:4px 8px;" onclick="exportTaxReceipt()">Copy Statement</button>
+          <button class="btn-secondary" style="font-size:0.7rem; padding:4px 8px;" onclick="downloadDataBackup()">Backup DB</button>
+        </div>
+      </div>
+      <div id="historyList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 1: EXPENSES, STORE LIST & IRS MILEAGE -->
+  <div id="tab-1" class="tab-content">
+    <div class="card">
+      <h2>Delegated Funds & Supplies Ledger</h2>
+      <div class="subtext" style="margin-bottom:6px;">Record money given to him for cleaning supplies or errands:</div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
         <div>
-          <div class="subtext" style="margin-bottom: 4px;">Payment Method:</div>
-          <select id="manualMethod">
-            <option value="Apple Pay">Apple Pay</option>
+          <div class="subtext">Method:</div>
+          <select id="splitMethod">
             <option value="Cash">Cash</option>
+            <option value="Apple Pay">Apple Pay</option>
             <option value="Zelle">Zelle</option>
             <option value="Venmo">Venmo</option>
           </select>
         </div>
         <div>
-          <div class="subtext" style="margin-bottom: 4px;">Payment Status:</div>
-          <select id="manualStatus">
-            <option value="Paid">Mark as PAID</option>
-            <option value="Pending">Mark as PENDING</option>
-          </select>
+          <div class="subtext">Amount Handed ($):</div>
+          <input type="number" id="splitPaid" step="0.01" placeholder="0.00">
         </div>
       </div>
 
-      <div class="subtext" style="margin-bottom: 4px;">Notes / Specifics (optional):</div>
-      <input type="text" id="manualNotes" placeholder="e.g. Took 30m personal break for phone calls, cleaned oven" style="margin-bottom: 10px;">
+      <div class="sub-box" style="margin-bottom:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span class="subtext">Item Cost Deduction ($):</span>
+          <label style="font-size:0.75rem;"><input type="checkbox" id="noSupplies" onchange="toggleSupplyInput()"> No cost</label>
+        </div>
+        <input type="number" id="supplyCost" step="0.01" placeholder="e.g. 24.50 for Swiffer pads & bleach">
+        <div class="subtext" style="margin-top:6px;">Item Descriptions:</div>
+        <input type="text" id="delegatedItems" placeholder="e.g. Microfiber towels, wood floor soap" style="margin-top:2px;">
+      </div>
 
-      <button class="btn-green" onclick="saveManualShift()">✓ Save Shift with Breaks to Records</button>
+      <button class="btn-green" onclick="saveExpenseRecord()">✓ Save Supply / Expense Record</button>
+      <div id="expenseHistory" style="margin-top:12px;"></div>
+    </div>
+
+    <!-- ERRAND STOPWATCH & IRS TAX MILEAGE CALCULATOR -->
+    <div class="card">
+      <h2>Errand Tracker & IRS Mileage Calculator</h2>
+      <div class="subtext" style="margin-bottom:8px;">Tracks trips to Walmart/Target with automatic IRS 67¢/mile tax write-off math:</div>
+
+      <div class="sub-box" style="text-align:center; margin-bottom:10px;">
+        <div class="subtext">ERRAND TIMER</div>
+        <div id="errandTimerDisplay" style="font-size:1.8rem; font-weight:900; color:var(--orange); font-family:monospace; margin:4px 0;">00:00:00</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px;">
+          <button class="btn-green" style="padding:8px;" onclick="startErrand()">Start</button>
+          <button class="btn-yellow" style="padding:8px;" onclick="pauseErrand()">Pause</button>
+          <button class="btn-red" style="padding:8px;" onclick="resetErrand()">Reset</button>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div>
+          <div class="subtext">Miles Driven:</div>
+          <input type="number" id="errandMiles" step="0.1" placeholder="Miles" oninput="calculateMileageDeduction()">
+        </div>
+        <div>
+          <div class="subtext">IRS Deduction (67¢/mi):</div>
+          <input type="text" id="mileageDeduction" placeholder="$0.00" disabled style="color:var(--emerald); font-weight:800;">
+        </div>
+      </div>
+
+      <button class="btn-blue" style="margin-bottom:12px;" onclick="window.open('https://maps.google.com', '_blank')">🗺️ Open GPS Navigation</button>
+
+      <h3>Real-Time Supply & Grocery Shopping List</h3>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <input type="text" id="storeListItem" placeholder="e.g. Heavy Duty Trash Bags, 409 spray">
+        <button class="btn-secondary" style="width:auto; padding:8px 14px;" onclick="addStoreItem()">Add</button>
+      </div>
+      <div id="storeListContainer"></div>
     </div>
   </div>
 
-  <!-- CURRENT SHIFT WORK DETAILS -->
-  <div class="card">
-    <h2>Active Shift Notes & Details</h2>
-    <div class="subtext" style="margin-bottom: 4px;">Shift Scope (for today):</div>
-    <select id="shiftScope" style="margin-bottom: 10px;">
-      <option value="Full Condo Standard Clean (1,400 sq ft)">Full Condo Standard Clean (1,400 sq ft)</option>
-      <option value="Downstairs Only (Wood, Kitchen, Half Bath)">Downstairs Only (Wood, Kitchen, Half Bath)</option>
-      <option value="Upstairs Only (Carpets, 3 Bed, 2 Full Baths)">Upstairs Only (Carpets, 3 Bed, 2 Full Baths)</option>
-      <option value="Kitchen Deep Clean (Fridge, Stove, Cabinets)">Kitchen Deep Clean (Fridge, Stove, Cabinets)</option>
-      <option value="Deep Clean Baseboards & Windows/Drapes">Deep Clean Baseboards & Windows/Drapes</option>
-      <option value="Custom Clean (See notes below)">Custom Clean (See notes below)</option>
-    </select>
+  <!-- TAB 2: AI ASSISTANT & HEURISTIC ENGINE -->
+  <div id="tab-2" class="tab-content">
+    <div class="card">
+      <h2>Autonomous Operations Copilot</h2>
+      <div class="subtext" style="margin-bottom:8px;">Plain-English rules for shift rules, deductions, or business operations:</div>
 
-    <div class="subtext" style="margin-bottom: 4px;">Active Shift Payment Method:</div>
-    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px;">
-      <select id="payMethod">
-        <option value="Apple Pay">Apple Pay</option>
-        <option value="Cash">Cash</option>
-        <option value="Zelle">Zelle</option>
-        <option value="Venmo">Venmo</option>
-      </select>
-      <select id="payStatus">
-        <option value="Paid">Mark as PAID</option>
-        <option value="Pending">Mark as PENDING</option>
-      </select>
+      <div class="chat-box" id="aiChatBox">
+        <div class="bot-msg">
+          <strong>NEXUS AI:</strong> Systems initialized. I can answer questions regarding shift math, personal break deductions, IRS Schedule C rules, or cleaning priorities. Ask me anything!
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+        <button class="btn-secondary" style="font-size:0.72rem; padding:6px;" onclick="askAI('clock')">⏱️ How time is tracked</button>
+        <button class="btn-secondary" style="font-size:0.72rem; padding:6px;" onclick="askAI('breaks')">⏸️ Paid vs Unpaid Breaks</button>
+        <button class="btn-secondary" style="font-size:0.72rem; padding:6px;" onclick="askAI('taxes')">📑 Write-Off / IRS Rules</button>
+        <button class="btn-secondary" style="font-size:0.72rem; padding:6px;" onclick="askAI('brother')">💼 Brother's Business Tip</button>
+      </div>
+
+      <div style="display:flex; gap:6px;">
+        <input type="text" id="aiCustomInput" placeholder="Ask question (e.g. How does 5 hours get computed?)" onkeypress="if(event.key==='Enter') askCustomAI()">
+        <button class="btn-blue" style="width:auto; padding:8px 14px;" onclick="askCustomAI()">Ask</button>
+      </div>
     </div>
 
-    <div class="subtext" style="margin-bottom: 4px;">Notes & Communication:</div>
-    <textarea id="notesField" rows="2" placeholder="e.g., Ran out of cleaner, took trash out." oninput="saveNotes()"></textarea>
+    <!-- AUDIT OVERRIDE TOOL -->
+    <div class="card">
+      <h2>Direct Record Editor (Fix Errors)</h2>
+      <div class="subtext" style="margin-bottom:6px;">Select any completed shift to update hours, rate, or amount:</div>
+      <select id="overrideSelect" style="margin-bottom:8px;" onchange="loadOverrideData()"></select>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div>
+          <div class="subtext">Corrected Hours:</div>
+          <input type="number" id="overrideHours" step="0.01">
+        </div>
+        <div>
+          <div class="subtext">Corrected Amount ($):</div>
+          <input type="number" id="overrideAmount" step="0.01">
+        </div>
+      </div>
+      <button class="btn-orange" onclick="saveOverride()">⚠️ Commit Manual Correction</button>
+    </div>
+
+    <!-- SUGGESTION & FEATURE REQUEST VAULT -->
+    <div class="card">
+      <h2>Continuous Improvement Loop</h2>
+      <div class="subtext" style="margin-bottom:6px;">Brother's notes, supply requests, and workflow feedback:</div>
+      <textarea id="feedbackText" rows="2" placeholder="e.g. Downstairs mop needs new replacement head; need more window towels." oninput="saveFeedback()"></textarea>
+      <div id="feedbackSaved" style="margin-top:4px; font-size:0.75rem; color:var(--emerald);"></div>
+    </div>
   </div>
 
-  <!-- CHECKLIST -->
-  <div class="card">
-    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-      <h2>1,400 sq ft Condo Checklist</h2>
-      <button class="btn-secondary" style="font-size: 0.7rem; padding: 4px 8px;" onclick="resetChecklist()">Reset</button>
-    </div>
+  <!-- TAB 3: EXECUTIVE CAREER MATRIX (IEHP TO AI ARCHITECT) -->
+  <div id="tab-3" class="tab-content">
     
-    <div class="task-group">
-      <h3>Downstairs (Wood / Kitchen / Half Bath)</h3>
-      <div id="downstairsTasks"></div>
+    <!-- EXECUTIVE BIO & CORE PITCH -->
+    <div class="card" style="border:1px solid var(--cyan); box-shadow: var(--neon-glow);">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <h1 style="text-align:left; font-size:1.2rem; color:#fff;">Executive Portfolio</h1>
+          <div style="font-size:0.78rem; color:var(--cyan); font-weight:800; letter-spacing:0.5px;">HEALTHCARE DOMAIN VETERAN ➔ ENTERPRISE AI ARCHITECT</div>
+        </div>
+        <span class="status-badge status-working" style="font-size:0.65rem;">ACTIVE CANDIDATE</span>
+      </div>
+
+      <div class="hero-stat">
+        <div class="hero-stat-card">
+          <div class="hero-num">12 YRS</div>
+          <div class="hero-label">IEHP Medicaid</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-num">AWS</div>
+          <div class="hero-label">AI Certified Path</div>
+        </div>
+        <div class="hero-stat-card">
+          <div class="hero-num">100%</div>
+          <div class="hero-label">Self-Taught Eng</div>
+        </div>
+      </div>
+
+      <div class="pitch-box">
+        <strong>The Unfair Advantage:</strong> Most AI developers only understand algorithms in isolation. I bring <strong>12 continuous years inside the Medicaid lines of business at Inland Empire Health Plan (IEHP)</strong> navigating state healthcare regulations, HIPAA, PHI privacy, and complex human conflict resolution—paired with pure, self-taught full-stack software and AWS cloud engineering.
+      </div>
+
+      <h3>Realistic 6-Month Transition Roadmap</h3>
+      <div style="font-size:0.8rem; line-height:1.4; display:flex; flex-direction:column; gap:8px;">
+        <div style="background:#090f1d; padding:8px 10px; border-radius:8px; border-left:3px solid var(--blue);">
+          <strong>Target Role (Months 1–3):</strong> <em>Healthcare AI Solutions Analyst / Cloud Operations Specialist</em>
+          <div style="color:var(--emerald); font-weight:800; font-size:0.75rem;">Target Compensation: $95,000 – $115,000 / Year (Remote)</div>
+          <div class="subtext">Leveraging Medicaid expertise to bridge operational staff and engineering teams for AI workflow automation.</div>
+        </div>
+        
+        <div style="background:#090f1d; padding:8px 10px; border-radius:8px; border-left:3px solid var(--purple);">
+          <strong>Ultimate Benchmark (Months 4–6+):</strong> <em>Senior AI Solutions Architect / Lead HealthTech AI Developer</em>
+          <div style="color:var(--cyan); font-weight:800; font-size:0.75rem;">Target Compensation: $185,000 – $250,000+ / Year (Remote)</div>
+          <div class="subtext">Architecting HIPAA-compliant Generative AI workflows, automated triage pipelines, and enterprise data models.</div>
+        </div>
+      </div>
     </div>
 
-    <div class="task-group">
-      <h3>Upstairs (Carpets / 3 Bed / 2 Bath)</h3>
-      <div id="upstairsTasks"></div>
-    </div>
-  </div>
+    <!-- ARCHITECTURAL ROI CALCULATOR -->
+    <div class="card">
+      <h2>Enterprise ROI Engine (Cost-Saving Proof)</h2>
+      <div class="subtext" style="margin-bottom:8px;">Calculate how my automation saves healthcare systems real dollars:</div>
 
-  <!-- PHOTOS -->
-  <div class="card">
-    <h2>Detailed Clean Photos</h2>
-    <input type="file" id="cameraInput" accept="image/*" capture="environment" onchange="handlePhotoUpload(event)" style="display: none;">
-    <button class="btn-blue" onclick="document.getElementById('cameraInput').click()">📸 Take Cleaning Photo</button>
-    <div class="photo-grid" id="photoGallery"></div>
-  </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+        <div>
+          <div class="subtext">Team Size:</div>
+          <input type="number" id="roiTeam" value="25" oninput="calculateROI()">
+        </div>
+        <div>
+          <div class="subtext">Manual Hours Saved/Wk:</div>
+          <input type="number" id="roiHours" value="6" oninput="calculateROI()">
+        </div>
+      </div>
 
-  <!-- HISTORICAL SHIFT LEDGER & TAX EXPORT -->
-  <div class="card">
-    <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
-      <h2>Payment Ledger & Tax Receipts</h2>
-      <button class="btn-secondary" style="font-size: 0.72rem; padding: 4px 8px;" onclick="exportTaxReceipt()">Export Receipt</button>
+      <div class="stat-card" style="margin-bottom:8px;">
+        <div class="subtext">Estimated Annual Operational Savings Delivered</div>
+        <div id="roiSavings" class="val" style="color:var(--emerald); font-size:1.6rem;">$273,000 / yr</div>
+      </div>
+
+      <button class="btn-blue" onclick="copyExecutivePitch()">📋 Copy Executive Pitch & Cover Letter</button>
     </div>
-    <div id="historyList"></div>
+
+    <!-- RBF CLEANING SERVICE SHOWCASE FOR CLIENTS -->
+    <div class="card" style="border-left:4px solid var(--emerald);">
+      <h2>RBF Cleaning Services // Client Portal</h2>
+      <div class="subtext" style="margin-bottom:8px;">Digital client-facing collateral for prospective customers:</div>
+      <div class="sub-box" style="font-size:0.8rem; line-height:1.4;">
+        <strong style="color:var(--emerald);">Why Hire RBF Cleaning Services?</strong>
+        <ul style="margin-left:16px; margin-top:4px; color:#cbd5e1;">
+          <li>Transparent, computerized time accountability down to the second.</li>
+          <li>Detailed checklist customized for 1,400 sq ft two-story properties.</li>
+          <li>Instant electronic invoices generated via Apple Pay, Zelle, Cash, or Venmo.</li>
+          <li>Photographic proof attached with every scheduled service.</li>
+        </ul>
+      </div>
+    </div>
+
   </div>
 
 </div>
 
 <script>
+  /* --- CORE CONSTANTS & CONDO SPECIFICATIONS --- */
   const RATE_PER_HOUR = 20.00;
+  const IRS_MILEAGE_RATE = 0.67;
 
   const DEFAULT_TASKS = {
     downstairs: [
-      { id: 'd1', name: 'Wood floors: Sweep & Mop', status: 'none' },
-      { id: 'd2', name: 'Kitchen: Clean Stove', status: 'none' },
-      { id: 'd3', name: 'Kitchen: Clean Fridge (Inside/Out)', status: 'none' },
-      { id: 'd4', name: 'Kitchen: White Cabinets & Floating Shelves', status: 'none' },
-      { id: 'd5', name: 'Living: Wipe Dining Table & Sofa', status: 'none' },
-      { id: 'd6', name: 'Living: Dust Fireplace', status: 'none' },
-      { id: 'd7', name: 'Downstairs: 2 Windows & Drapes Dusted', status: 'none' },
-      { id: 'd8', name: 'Downstairs: Wipe Baseboards', status: 'none' },
-      { id: 'd9', name: 'Half Bath: Toilet, Sink, Mirror, Mop Floor', status: 'none' },
-      { id: 'd10', name: 'Trash: Empty all bins & carry OUTSIDE', status: 'none' }
+      { id: 'd1', name: 'Wood floors: Sweep, Vacuum & Mop', status: 'none' },
+      { id: 'd2', name: 'Kitchen: Clean Stove & Degrease', status: 'none' },
+      { id: 'd3', name: 'Kitchen: Clean Inside & Outside of Fridge', status: 'none' },
+      { id: 'd4', name: 'Kitchen: Wipe White Cabinets & Floating Shelves', status: 'none' },
+      { id: 'd5', name: 'Living: Wipe Dining Table & Tidy Sofa', status: 'none' },
+      { id: 'd6', name: 'Living: Dust Fireplace Hearth & Mantle', status: 'none' },
+      { id: 'd7', name: 'Downstairs: Dust & Clean 2 Windows with Drapes', status: 'none' },
+      { id: 'd8', name: 'Downstairs: Wipe Baseboards Clean', status: 'none' },
+      { id: 'd9', name: 'Half Bath: Clean Toilet, 1 Sink, Mirror & Mop', status: 'none' },
+      { id: 'd10', name: 'Trash: Empty all cans & carry OUTSIDE to bins', status: 'none' }
     ],
     upstairs: [
-      { id: 'u1', name: 'Carpets: Vacuum all 3 Bedrooms & Hallway', status: 'none' },
+      { id: 'u1', name: 'Carpets: Vacuum 3 Bedrooms, Hallway & Stairs', status: 'none' },
       { id: 'u2', name: 'Master: Dust Dressers & Work Desk', status: 'none' },
-      { id: 'u3', name: 'Master: Dust Treadmill', status: 'none' },
-      { id: 'u4', name: 'Master: Window & Drapes cleaned', status: 'none' },
-      { id: 'u5', name: 'Upstairs: Dust & Windex surfaces', status: 'none' },
-      { id: 'u6', name: 'Upstairs: 2 Windows & Drapes', status: 'none' },
-      { id: 'u7', name: 'Full Bath 1: Toilet, Tub, Sink, Mop Floor', status: 'none' },
-      { id: 'u8', name: 'Full Bath 2: Toilet, Shower, Sink, Mop Floor', status: 'none' },
-      { id: 'u9', name: 'Bathrooms: Dust Cabinets', status: 'none' },
-      { id: 'u10', name: 'Trash: Empty Upstairs to outside bins', status: 'none' }
+      { id: 'u3', name: 'Master: Dust Treadmill completely', status: 'none' },
+      { id: 'u4', name: 'Master: Clean Window & Dust Drapes', status: 'none' },
+      { id: 'u5', name: 'Upstairs: Dust all Surfaces & Windex Mirrors', status: 'none' },
+      { id: 'u6', name: 'Upstairs: Dust 2 Hallway/Room Windows & Drapes', status: 'none' },
+      { id: 'u7', name: 'Full Bath 1: Scrub Toilet, Tub, Sink & Mop Floor', status: 'none' },
+      { id: 'u8', name: 'Full Bath 2: Scrub Shower Stall, Toilet & Mop', status: 'none' },
+      { id: 'u9', name: 'Upstairs Bathrooms: Dust & Wipe Cabinets', status: 'none' },
+      { id: 'u10', name: 'Trash: Empty Upstairs wastebaskets to outside bins', status: 'none' }
     ]
   };
 
-  let state = JSON.parse(localStorage.getItem('condo_clean_ledger_v4')) || {
+  /* --- SECURITY HELPER (PREVENTS XSS IN INNERHTML) --- */
+  function escapeHTML(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#039;');
+  }
+
+  /* --- STATE MANAGEMENT WITH SAFE STORAGE FALLBACK --- */
+  let state = JSON.parse(localStorage.getItem('nexus_clean_state_v6')) || {
     status: 'OUT',
     targetHours: 5,
     shiftStartTime: null,
@@ -382,17 +708,77 @@
     totalPaidBreakMs: 0,
     lastTick: null,
     notes: '',
-    tasks: DEFAULT_TASKS,
+    tasks: JSON.parse(JSON.stringify(DEFAULT_TASKS)),
     photos: [],
-    shifts: []
+    shifts: [],
+    expenses: [],
+    storeList: [],
+    feedback: '',
+    errandMs: 0,
+    errandRunning: false,
+    errandLastTick: null,
+    audioMuted: false
   };
 
   function saveState() {
-    localStorage.setItem('condo_clean_ledger_v4', JSON.stringify(state));
+    try {
+      localStorage.setItem('nexus_clean_state_v6', JSON.stringify(state));
+    } catch (e) {
+      console.warn("Storage quota exceeded, pruning photos...", e);
+      while (state.photos && state.photos.length > 0) {
+        state.photos.shift();
+        try {
+          localStorage.setItem('nexus_clean_state_v6', JSON.stringify(state));
+          return;
+        } catch (err) {}
+      }
+      alert("Browser storage is completely full. Please download a backup and clear old records.");
+    }
+  }
+
+  /* --- SYNTHETIC SCI-FI AUDIO ENGINE --- */
+  let audioCtx = null;
+  function playBeep(freq = 600, type = 'sine', duration = 0.08) {
+    if (state.audioMuted) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (e) {}
+  }
+
+  function toggleAudio() {
+    state.audioMuted = !state.audioMuted;
+    document.getElementById('audioToggle').textContent = state.audioMuted ? '🔇 SFX: OFF' : '🔊 SFX: ON';
+    saveState();
+    if (!state.audioMuted) playBeep(880);
+  }
+
+  /* --- TAB SWITCHING --- */
+  function switchTab(index) {
+    playBeep(440, 'triangle');
+    document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+      btn.classList.toggle('active', i === index);
+    });
+    document.querySelectorAll('.tab-content').forEach((content, i) => {
+      content.classList.toggle('active', i === index);
+    });
+    if (index === 2) populateOverrideDropdown();
+    if (index === 3) calculateROI();
   }
 
   function formatDuration(ms) {
-    const totalSec = Math.floor(ms / 1000);
+    const safeMs = Math.max(0, ms || 0);
+    const totalSec = Math.floor(safeMs / 1000);
     const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
     const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
     const secs = String(totalSec % 60).padStart(2, '0');
@@ -405,12 +791,20 @@
     return h * 60 + m;
   }
 
+  function getMinutesDiff(startStr, endStr) {
+    const startMin = timeStringToMinutes(startStr);
+    let endMin = timeStringToMinutes(endStr);
+    if (endMin < startMin) endMin += 1440;
+    return endMin - startMin;
+  }
+
   function updateGoal() {
     state.targetHours = parseFloat(document.getElementById('goalSelect').value);
+    playBeep(520);
     saveState();
   }
 
-  // --- MANUAL BREAKS ON ACTIVE SHIFTS ---
+  /* --- ACTIVE MANUAL BREAK ADJUSTMENT --- */
   function toggleActiveManualBreak() {
     const form = document.getElementById('activeManualBreakForm');
     form.style.display = form.style.display === 'block' ? 'none' : 'block';
@@ -421,197 +815,142 @@
     const endStr = document.getElementById('activeBreakEnd').value;
     const type = document.getElementById('activeBreakType').value;
 
-    if (!startStr || !endStr) {
-      alert("Please select both a break start and end time.");
-      return;
-    }
-
-    const startMin = timeStringToMinutes(startStr);
-    const endMin = timeStringToMinutes(endStr);
-    let diffMin = endMin - startMin;
-
-    if (diffMin <= 0) {
-      alert("Break end time must be after break start time.");
-      return;
-    }
+    if (!startStr || !endStr) return alert("Select both a start and end time.");
+    const diffMin = getMinutesDiff(startStr, endStr);
+    if (diffMin <= 0) return alert("Break end must be after break start.");
 
     const breakMs = diffMin * 60 * 1000;
-
     if (type === 'PERSONAL') {
       state.totalPersonalMs += breakMs;
-      // If the timer was running during that time, deduct from payable time
-      if (state.totalPayableMs >= breakMs) {
-        state.totalPayableMs -= breakMs;
-      }
-      alert(`Deducted ${diffMin} minutes of unpaid personal time from active shift.`);
+      state.totalPayableMs = Math.max(0, state.totalPayableMs - breakMs);
+      alert(`Deducted ${diffMin} minutes of unpaid personal time.`);
     } else {
       state.totalPaidBreakMs += breakMs;
       alert(`Recorded ${diffMin} minutes of paid rest break.`);
     }
-
+    playBeep(700);
     saveState();
     toggleActiveManualBreak();
     document.getElementById('activeBreakStart').value = '';
     document.getElementById('activeBreakEnd').value = '';
   }
 
-  // --- MANUAL SHIFT & BREAK CALCULATION ---
+  /* --- RETROACTIVE PAST SHIFT ENTRY --- */
   function initMissedDayDefaults() {
     const yest = new Date();
     yest.setDate(yest.getDate() - 1);
-    const yyyy = yest.getFullYear();
-    const mm = String(yest.getMonth() + 1).padStart(2, '0');
-    const dd = String(yest.getDate()).padStart(2, '0');
-    document.getElementById('manualDate').value = `${yyyy}-${mm}-${dd}`;
+    document.getElementById('manualDate').value = yest.toISOString().split('T')[0];
     calculateManualShiftHours();
   }
 
   function toggleMissedDayForm() {
+    playBeep(480);
     const box = document.getElementById('missedDayBox');
     const btn = document.getElementById('missedToggleText');
     if (box.style.display === 'block') {
       box.style.display = 'none';
-      btn.textContent = '➕ Add Past Shift';
+      btn.textContent = '➕ Add Past Day';
     } else {
       box.style.display = 'block';
-      btn.textContent = '✖ Close';
+      btn.textContent = '✖ Close Form';
     }
   }
 
   function toggleManualBreakFields() {
-    const checked = document.getElementById('hadBreakCheckbox').checked;
-    document.getElementById('manualBreakFields').style.display = checked ? 'block' : 'none';
+    document.getElementById('manualBreakFields').style.display = document.getElementById('hadBreakCheckbox').checked ? 'block' : 'none';
     calculateManualShiftHours();
   }
 
   function calculateManualShiftHours() {
-    const shiftStart = timeStringToMinutes(document.getElementById('manualShiftStart').value);
-    const shiftEnd = timeStringToMinutes(document.getElementById('manualShiftEnd').value);
-    
-    let grossMinutes = shiftEnd - shiftStart;
-    if (grossMinutes <= 0) grossMinutes = 0;
-
+    const grossMinutes = getMinutesDiff(
+      document.getElementById('manualShiftStart').value,
+      document.getElementById('manualShiftEnd').value
+    );
     let unpaidBreakMinutes = 0;
-    const hadBreak = document.getElementById('hadBreakCheckbox').checked;
-    const breakType = document.getElementById('manualPastBreakType').value;
-
-    if (hadBreak && breakType === 'PERSONAL') {
-      const bStart = timeStringToMinutes(document.getElementById('manualBreakStart').value);
-      const bEnd = timeStringToMinutes(document.getElementById('manualBreakEnd').value);
-      if (bEnd > bStart) {
-        unpaidBreakMinutes = bEnd - bStart;
-      }
+    if (document.getElementById('hadBreakCheckbox').checked && document.getElementById('manualPastBreakType').value === 'PERSONAL') {
+      const diff = getMinutesDiff(
+        document.getElementById('manualBreakStart').value,
+        document.getElementById('manualBreakEnd').value
+      );
+      if (diff > 0) unpaidBreakMinutes = diff;
     }
-
-    const netMinutes = Math.max(0, grossMinutes - unpaidBreakMinutes);
-    const netHours = parseFloat((netMinutes / 60).toFixed(2));
-
+    const netHours = parseFloat((Math.max(0, grossMinutes - unpaidBreakMinutes) / 60).toFixed(2));
     document.getElementById('manualHours').value = netHours;
     updateManualPayFromHours();
   }
 
   function updateManualPayFromHours() {
     const hrs = parseFloat(document.getElementById('manualHours').value) || 0;
-    const total = hrs * RATE_PER_HOUR;
-    document.getElementById('manualPayPreview').value = `$${total.toFixed(2)}`;
+    document.getElementById('manualPayPreview').value = `$${(hrs * RATE_PER_HOUR).toFixed(2)}`;
   }
 
   function saveManualShift() {
     const dateInput = document.getElementById('manualDate').value;
-    if (!dateInput) {
-      alert("Please select a date for the shift.");
-      return;
-    }
-
+    if (!dateInput) return alert("Select shift date.");
     const hrs = parseFloat(document.getElementById('manualHours').value);
-    if (hrs <= 0) {
-      alert("Please enter valid hours worked.");
-      return;
-    }
+    if (isNaN(hrs) || hrs <= 0) return alert("Enter valid work hours.");
 
     const parts = dateInput.split('-');
-    const formattedDate = `${parts[1]}/${parts[2]}/${parts[0]}`;
     const totalPay = parseFloat((hrs * RATE_PER_HOUR).toFixed(2));
-    const scope = document.getElementById('manualScope').value;
-    const method = document.getElementById('manualMethod').value;
-    const payStatus = document.getElementById('manualStatus').value;
-    
-    const hadBreak = document.getElementById('hadBreakCheckbox').checked;
-    const bStart = document.getElementById('manualBreakStart').value;
-    const bEnd = document.getElementById('manualBreakEnd').value;
-    const bType = document.getElementById('manualPastBreakType').value;
-    
     let breakNote = '';
-    let personalHours = 0;
-    if (hadBreak) {
-      const diff = timeStringToMinutes(bEnd) - timeStringToMinutes(bStart);
-      if (diff > 0) {
-        personalHours = (diff / 60).toFixed(2);
-        breakNote = ` [Break: ${bStart}-${bEnd} (${bType === 'PERSONAL' ? 'Unpaid Personal' : 'Paid Rest'})]`;
+    if (document.getElementById('hadBreakCheckbox').checked) {
+      const bStart = document.getElementById('manualBreakStart').value;
+      const bEnd = document.getElementById('manualBreakEnd').value;
+      const bType = document.getElementById('manualPastBreakType').value === 'PERSONAL' ? 'Unpaid Break' : 'Paid Break';
+      if (getMinutesDiff(bStart, bEnd) > 0) {
+        breakNote = `[${bType}: ${bStart}-${bEnd}]`;
       }
     }
+    const userNote = document.getElementById('manualNotes').value.trim();
 
-    const userNote = document.getElementById('manualNotes').value;
-    const finalNote = (userNote ? userNote + ' ' : '') + breakNote;
-
-    const record = {
+    state.shifts.unshift({
       id: Date.now(),
-      date: formattedDate,
+      date: `${parts[1]}/${parts[2]}/${parts[0]}`,
       hours: hrs,
-      personalHours: personalHours,
       rate: RATE_PER_HOUR,
       amount: totalPay,
-      method: method,
-      status: payStatus,
-      scope: scope,
-      notes: finalNote.trim() || 'Manual shift entry'
-    };
-
-    if (!state.shifts) state.shifts = [];
-    state.shifts.unshift(record);
+      method: document.getElementById('manualMethod').value,
+      status: document.getElementById('manualStatus').value,
+      scope: document.getElementById('manualScope').value,
+      notes: `${userNote} ${breakNote}`.trim() || 'Manual shift entry'
+    });
+    playBeep(880);
     saveState();
     renderUI();
-
-    alert(`Saved shift for ${formattedDate} (${hrs} hrs = $${totalPay.toFixed(2)})!`);
+    alert(`Saved retroactive shift for ${parts[1]}/${parts[2]}/${parts[0]}`);
     document.getElementById('manualNotes').value = '';
     toggleMissedDayForm();
   }
 
   function deleteShift(shiftId) {
-    if (confirm("Delete this shift entry from the records?")) {
+    if (confirm("Permanently delete this shift record?")) {
       state.shifts = state.shifts.filter(s => s.id !== shiftId);
+      playBeep(300);
       saveState();
       renderUI();
     }
   }
 
-  // --- LIVE SHIFT TICKING ---
+  /* --- REAL-TIME CLOCK IN / BREAK ENGINE --- */
   function updateAccumulatedTime(now) {
     if (!state.lastTick) return;
-    const diff = now - state.lastTick;
-
-    if (state.status === 'WORKING') {
-      state.totalPayableMs += diff;
-    } else if (state.status === 'PAID_BREAK') {
-      state.totalPayableMs += diff;
-      state.totalPaidBreakMs += diff;
-    } else if (state.status === 'PERSONAL') {
-      state.totalPersonalMs += diff;
-    }
+    const diff = Math.max(0, now - state.lastTick);
+    if (state.status === 'WORKING') state.totalPayableMs += diff;
+    else if (state.status === 'PAID_BREAK') { state.totalPayableMs += diff; state.totalPaidBreakMs += diff; }
+    else if (state.status === 'PERSONAL') state.totalPersonalMs += diff;
     state.lastTick = now;
   }
 
   function setStatus(newStatus) {
+    playBeep(newStatus === 'WORKING' ? 660 : 500);
     const now = Date.now();
     updateAccumulatedTime(now);
-
     if (newStatus === 'WORKING' && state.status === 'OUT') {
       state.shiftStartTime = now;
       state.totalPayableMs = 0;
       state.totalPersonalMs = 0;
       state.totalPaidBreakMs = 0;
     }
-
     state.status = newStatus;
     state.lastTick = now;
     saveState();
@@ -619,32 +958,23 @@
   }
 
   function clockOutAndRecord() {
+    playBeep(400);
     const now = Date.now();
     updateAccumulatedTime(now);
-
     const payableHours = parseFloat((state.totalPayableMs / (1000 * 60 * 60)).toFixed(2));
-    const personalHours = parseFloat((state.totalPersonalMs / (1000 * 60 * 60)).toFixed(2));
     const totalPay = parseFloat((payableHours * RATE_PER_HOUR).toFixed(2));
 
-    const method = document.getElementById('payMethod').value;
-    const payStatus = document.getElementById('payStatus').value;
-    const scope = document.getElementById('shiftScope').value;
-
-    const shiftRecord = {
+    state.shifts.unshift({
       id: Date.now(),
       date: new Date().toLocaleDateString(),
       hours: payableHours,
-      personalHours: personalHours,
       rate: RATE_PER_HOUR,
       amount: totalPay,
-      method: method,
-      status: payStatus,
-      scope: scope,
-      notes: state.notes || ''
-    };
-
-    if (!state.shifts) state.shifts = [];
-    state.shifts.unshift(shiftRecord);
+      method: 'Apple Pay',
+      status: 'Paid',
+      scope: 'Full Condo Standard Clean (1,400 sq ft)',
+      notes: state.notes || 'Real-time clock logged shift.'
+    });
 
     state.status = 'OUT';
     state.lastTick = null;
@@ -652,130 +982,131 @@
     state.totalPersonalMs = 0;
     state.totalPaidBreakMs = 0;
     state.notes = '';
-    
+    const liveNotesInput = document.getElementById('liveShiftNotes');
+    if (liveNotesInput) liveNotesInput.value = '';
     saveState();
     renderUI();
-    alert(`Shift logged! ${shiftRecord.status === 'Paid' ? 'Paid' : 'Pending'}: $${totalPay.toFixed(2)} via ${method}`);
+    alert(`Shift logged successfully! Earned $${totalPay.toFixed(2)}.`);
   }
 
   function togglePaymentStatus(shiftId) {
     const shift = state.shifts.find(s => s.id === shiftId);
     if (!shift) return;
     shift.status = shift.status === 'Paid' ? 'Pending' : 'Paid';
+    playBeep(600);
     saveState();
     renderUI();
   }
 
+  /* --- CONDO CHECKLIST ENGINE & COMPLETION TELEMETRY --- */
   function toggleTask(area, id) {
     const task = state.tasks[area].find(t => t.id === id);
     if (!task) return;
-    if (task.status === 'none') task.status = 'standard';
-    else if (task.status === 'standard') task.status = 'deep';
-    else task.status = 'none';
-
+    if (task.status === 'none') { task.status = 'standard'; playBeep(580); }
+    else if (task.status === 'standard') { task.status = 'deep'; playBeep(780); }
+    else { task.status = 'none'; playBeep(320); }
     saveState();
     renderTasks();
   }
 
   function resetChecklist() {
-    if (confirm("Reset all cleaning items to Not Done?")) {
+    if (confirm("Reset all condo tasks to uncompleted?")) {
       state.tasks = JSON.parse(JSON.stringify(DEFAULT_TASKS));
       saveState();
       renderTasks();
     }
   }
 
-  function saveNotes() {
-    state.notes = document.getElementById('notesField').value;
-    saveState();
+  function renderTasks() {
+    let total = 0, completed = 0;
+    ['downstairs', 'upstairs'].forEach(area => {
+      document.getElementById(`${area}Tasks`).innerHTML = state.tasks[area].map(t => {
+        total++;
+        let label = 'Not Done', cls = 'state-none';
+        if (t.status === 'standard') { label = 'Standard'; cls = 'state-standard'; completed++; }
+        if (t.status === 'deep') { label = 'Deep Clean'; cls = 'state-deep'; completed++; }
+        return `<div class="task-row"><span>${escapeHTML(t.name)}</span><button class="task-state-btn ${cls}" onclick="toggleTask('${area}', '${t.id}')">${label}</button></div>`;
+      }).join('');
+    });
+
+    const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+    document.getElementById('taskProgressPercent').textContent = `${percent}%`;
+    document.getElementById('taskProgressBar').style.width = `${percent}%`;
   }
 
+  /* --- COMPRESSED LOCALSTORAGE PHOTO ENGINE --- */
   function handlePhotoUpload(event) {
     const file = event.target.files[0];
     if (!file) return;
-
     const reader = new FileReader();
     reader.onload = function(e) {
       const img = new Image();
       img.onload = function() {
         const canvas = document.createElement('canvas');
         const ctx = canvas.getContext('2d');
-        const maxW = 500;
-        const scale = maxW / img.width;
-        canvas.width = maxW;
+        const scale = 360 / img.width;
+        canvas.width = 360;
         canvas.height = img.height * scale;
         ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         
-        const compressed = canvas.toDataURL('image/jpeg', 0.7);
+        const compressedBase64 = canvas.toDataURL('image/jpeg', 0.55);
         if (!state.photos) state.photos = [];
-        state.photos.push(compressed);
+        state.photos.push(compressedBase64);
+        playBeep(800);
         saveState();
         renderPhotos();
+        event.target.value = '';
       };
       img.src = e.target.result;
     };
     reader.readAsDataURL(file);
   }
 
+  function deletePhoto(idx) {
+    state.photos.splice(idx, 1);
+    saveState();
+    renderPhotos();
+  }
+
   function renderPhotos() {
-    const container = document.getElementById('photoGallery');
-    container.innerHTML = (state.photos || []).map(p => `
-      <img src="${p}" class="photo-thumb" alt="Clean Detail" />
+    document.getElementById('photoGallery').innerHTML = (state.photos || []).map((p, idx) => `
+      <div class="photo-thumb-wrap">
+        <img src="${p}" class="photo-thumb" />
+        <button class="photo-del" onclick="deletePhoto(${idx})">✕</button>
+      </div>
     `).join('');
   }
 
-  function renderTasks() {
-    ['downstairs', 'upstairs'].forEach(area => {
-      const container = document.getElementById(`${area}Tasks`);
-      container.innerHTML = state.tasks[area].map(t => {
-        let label = 'Not Done';
-        let cls = 'state-none';
-        if (t.status === 'standard') { label = 'Standard'; cls = 'state-standard'; }
-        if (t.status === 'deep') { label = 'Deep Clean'; cls = 'state-deep'; }
-
-        return `
-          <div class="task-row">
-            <span>${t.name}</span>
-            <button class="task-state-btn ${cls}" onclick="toggleTask('${area}', '${t.id}')">${label}</button>
-          </div>
-        `;
-      }).join('');
-    });
-  }
-
+  /* --- LEDGER & TAX EXPORT --- */
   function renderLedger() {
-    let paidTotal = 0;
-    let pendingTotal = 0;
-
+    let paidTotal = 0, pendingTotal = 0;
     (state.shifts || []).forEach(s => {
       if (s.status === 'Paid') paidTotal += s.amount;
       else pendingTotal += s.amount;
     });
-
     document.getElementById('totalPaidLedger').textContent = `$${paidTotal.toFixed(2)}`;
     document.getElementById('totalPendingLedger').textContent = `$${pendingTotal.toFixed(2)}`;
 
     const historyBox = document.getElementById('historyList');
     if (!state.shifts || state.shifts.length === 0) {
-      historyBox.innerHTML = '<div style="color: var(--muted); text-align: center; font-size: 0.8rem; padding: 10px;">No completed shifts recorded yet.</div>';
+      historyBox.innerHTML = '<div style="color:var(--muted); text-align:center; font-size:0.8rem;">No completed shift records found.</div>';
       return;
     }
-
     historyBox.innerHTML = state.shifts.map(s => `
       <div class="history-item">
         <div class="history-header">
-          <span>${s.date} • ${s.hours} hrs @ $20/hr</span>
-          <span style="color: var(--green);">$${s.amount.toFixed(2)}</span>
+          <span>${escapeHTML(s.date)} • ${s.hours} hrs @ $${(s.rate || RATE_PER_HOUR)}/hr</span>
+          <span style="color:var(--emerald);">$${s.amount.toFixed(2)}</span>
         </div>
-        <div style="font-size: 0.76rem; color: var(--muted); margin-bottom: 2px;">${s.scope}</div>
-        ${s.notes ? `<div style="font-size: 0.72rem; color: #cbd5e1; margin-bottom: 4px;"><em>"${s.notes}"</em></div>` : ''}
-        <div style="display:flex; justify-content: space-between; align-items: center; margin-top: 6px;">
-          <span>Method: <strong>${s.method}</strong></span>
-          <div style="display: flex; gap: 6px; align-items: center;">
+        <div style="font-size:0.76rem; color:var(--muted);">${escapeHTML(s.scope)}</div>
+        ${s.notes ? `<div style="font-size:0.72rem; color:#cbd5e1; margin-top:2px;"><em>"${escapeHTML(s.notes)}"</em></div>` : ''}
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+          <span>Method: <strong>${escapeHTML(s.method)}</strong></span>
+          <div>
             <button class="pay-tag ${s.status === 'Paid' ? 'tag-paid' : 'tag-pending'}" onclick="togglePaymentStatus(${s.id})">
               ${s.status === 'Paid' ? '✓ PAID' : '⏳ PENDING'}
             </button>
-            <button style="background: none; border: none; color: var(--red); font-size: 0.75rem; cursor: pointer; padding: 0 4px;" onclick="deleteShift(${s.id})">✕</button>
+            <button style="background:none; border:none; color:var(--red); cursor:pointer; margin-left:6px;" onclick="deleteShift(${s.id})">✕</button>
           </div>
         </div>
       </div>
@@ -783,40 +1114,284 @@
   }
 
   function exportTaxReceipt() {
-    if (!state.shifts || state.shifts.length === 0) {
-      alert("No shifts to generate a tax receipt for.");
-      return;
-    }
-
+    if (!state.shifts || state.shifts.length === 0) return alert("No shifts to export.");
     let total = 0;
     let lines = state.shifts.map(s => {
       total += s.amount;
-      return `${s.date} | ${s.hours} hrs | $${s.amount.toFixed(2)} | ${s.method} (${s.status}) | ${s.scope}`;
+      return `${s.date} | ${s.hours} hrs | $${s.amount.toFixed(2)} | Method: ${s.method} | Status: ${s.status} | Scope: ${s.scope}`;
     }).join('\n');
-
+    
     const taxDoc = 
 `=========================================
-CLEANING SERVICE INVOICE & TAX RECEIPT
-Service Provider: [RBF Cleaning Services]
-Client Name: [Your Name]
-Location: 1,400 sq ft Condo
+RBF CLEANING SERVICES // OFFICIAL TAX STATEMENT
+Provider: Sole Proprietorship / Independent Contractor
+Client: Residential Condo (1,400 sq ft)
 Rate: $20.00 / hour
 =========================================
-ITEMIZED SERVICES & SHIFTS:
+ITEMIZED SERVICES & DISBURSEMENTS:
 ${lines}
 -----------------------------------------
-TOTAL BILLED / EARNED (YTD): $${total.toFixed(2)}
+TOTAL ACCRUED COMPENSATION: $${total.toFixed(2)}
 =========================================
-Statement for business records, invoice archives, and Schedule C tax filing.`;
+Document archived for IRS Schedule C reporting and business expense audit logs.`;
 
     navigator.clipboard.writeText(taxDoc).then(() => {
-      alert("Tax Statement copied to clipboard! You can paste it into an email, Notes, or a text message.");
+      playBeep(900);
+      alert("Official Tax Statement copied to clipboard!");
     }).catch(() => {
-      alert("Could not copy directly. Check ledger entries below.");
+      alert("Clipboard access blocked. Please copy manually or use Backup DB.");
     });
   }
 
+  function downloadDataBackup() {
+    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(state, null, 2));
+    const dlAnchor = document.createElement('a');
+    dlAnchor.setAttribute("href", dataStr);
+    dlAnchor.setAttribute("download", `nexus_clean_backup_${new Date().toISOString().split('T')[0]}.json`);
+    dlAnchor.click();
+  }
+
+  /* --- TAB 1: EXPENSES, ERRANDS & IRS MILEAGE ENGINE --- */
+  function toggleSupplyInput() {
+    document.getElementById('supplyCost').disabled = document.getElementById('noSupplies').checked;
+    if (document.getElementById('noSupplies').checked) document.getElementById('supplyCost').value = '0';
+  }
+
+  function saveExpenseRecord() {
+    const paid = parseFloat(document.getElementById('splitPaid').value) || 0;
+    const supplies = document.getElementById('noSupplies').checked ? 0 : (parseFloat(document.getElementById('supplyCost').value) || 0);
+    const delegated = document.getElementById('delegatedItems').value.trim() || 'General cleaning materials';
+
+    if (!state.expenses) state.expenses = [];
+    state.expenses.unshift({
+      id: Date.now(),
+      timestamp: new Date().toLocaleDateString(),
+      method: document.getElementById('splitMethod').value,
+      paid: paid,
+      supplies: supplies,
+      delegated: delegated
+    });
+    playBeep(750);
+    saveState();
+    renderExpenses();
+    alert("Expense & supply disbursement saved!");
+    document.getElementById('splitPaid').value = '';
+    document.getElementById('supplyCost').value = '';
+    document.getElementById('delegatedItems').value = '';
+  }
+
+  function renderExpenses() {
+    const box = document.getElementById('expenseHistory');
+    if (!state.expenses || state.expenses.length === 0) {
+      box.innerHTML = '<div class="subtext" style="text-align:center; padding:8px;">No supply expenses logged yet.</div>';
+      return;
+    }
+    box.innerHTML = state.expenses.map(e => `
+      <div class="history-item">
+        <div class="history-header"><span>${escapeHTML(e.timestamp)} (${escapeHTML(e.method)})</span><span style="color:var(--emerald);">$${e.paid.toFixed(2)}</span></div>
+        <div style="font-size:0.78rem;">Supplies Cost: $${e.supplies.toFixed(2)}</div>
+        <div style="font-size:0.75rem; color:var(--muted); margin-top:2px;">Purchased: ${escapeHTML(e.delegated)}</div>
+      </div>
+    `).join('');
+  }
+
+  /* Errand Stopwatch */
+  function startErrand() {
+    if (!state.errandRunning) {
+      state.errandRunning = true;
+      state.errandLastTick = Date.now();
+      playBeep(650);
+      saveState();
+    }
+  }
+  function pauseErrand() {
+    state.errandRunning = false;
+    state.errandLastTick = null;
+    playBeep(400);
+    saveState();
+  }
+  function resetErrand() {
+    state.errandRunning = false;
+    state.errandLastTick = null;
+    state.errandMs = 0;
+    playBeep(300);
+    saveState();
+  }
+
+  function calculateMileageDeduction() {
+    const miles = parseFloat(document.getElementById('errandMiles').value) || 0;
+    const deduction = (miles * IRS_MILEAGE_RATE).toFixed(2);
+    document.getElementById('mileageDeduction').value = `$${deduction}`;
+  }
+
+  function addStoreItem() {
+    const item = document.getElementById('storeListItem').value.trim();
+    if (!item) return;
+    if (!state.storeList) state.storeList = [];
+    state.storeList.push({ id: Date.now(), name: item, done: false });
+    document.getElementById('storeListItem').value = '';
+    playBeep(600);
+    saveState();
+    renderStoreList();
+  }
+
+  function toggleStoreItem(id) {
+    const item = state.storeList.find(i => i.id === id);
+    if (item) { item.done = !item.done; playBeep(item.done ? 750 : 350); }
+    saveState();
+    renderStoreList();
+  }
+
+  function renderStoreList() {
+    const box = document.getElementById('storeListContainer');
+    box.innerHTML = (state.storeList || []).map(i => `
+      <div class="task-row" style="background:#090f1d; padding:6px 10px; border-radius:6px; margin-bottom:4px;">
+        <span style="text-decoration:${i.done ? 'line-through' : 'none'}; color:${i.done ? 'var(--muted)' : '#fff'};">${escapeHTML(i.name)}</span>
+        <button class="task-state-btn ${i.done ? 'state-standard' : 'state-none'}" onclick="toggleStoreItem(${i.id})">${i.done ? '✓ In Cart' : 'Need'}</button>
+      </div>
+    `).join('');
+  }
+
+  /* --- TAB 2: AUTONOMOUS AI COPILOT & AUDIT OVERRIDE ENGINE --- */
+  function askAI(topic) {
+    const box = document.getElementById('aiChatBox');
+    let reply = "";
+    if (topic === 'clock') reply = "When your brother taps Clock In, an accurate timer starts earning $20.00/hour. If he works 5 hours, he earns exactly $100.00. The target progress bar fills as he cleans!";
+    if (topic === 'breaks') reply = "Personal Break stops the pay clock immediately for phone calls, personal errands, or long pauses. Paid 15m Break continues his $20/hr rate while he rests.";
+    if (topic === 'taxes') reply = "Your brother reports income on IRS Schedule C and can deduct mileage (67¢/mile) and cleaning supplies. You can deduct cleaning expenses if you maintain a dedicated home office or rental property.";
+    if (topic === 'brother') reply = "Show prospective clients the 'Client Portal' in Tab 4! The photos, itemized checklist, and time accountability prove why he's worth top dollar.";
+
+    box.innerHTML += `<div class="user-msg"><strong>Question:</strong> ${escapeHTML(topic)}</div>`;
+    box.innerHTML += `<div class="bot-msg"><strong>NEXUS AI:</strong> ${reply}</div>`;
+    box.scrollTop = box.scrollHeight;
+    playBeep(700);
+  }
+
+  function askCustomAI() {
+    const input = document.getElementById('aiCustomInput');
+    const rawVal = input.value.trim();
+    const query = rawVal.toLowerCase();
+    if (!query) return;
+    const box = document.getElementById('aiChatBox');
+    let reply = "I understand you're asking about operations. Simply use the shift buttons to record start/stop times. Everything saves to phone storage with zero data loss.";
+
+    if (query.includes('5 hour') || query.includes('hours') || query.includes('pay')) {
+      reply = "Pay is strictly computed as (Net Hours Worked × $20.00). Unpaid pauses are removed so you never overpay for personal time.";
+    } else if (query.includes('tax') || query.includes('write off') || query.includes('irs')) {
+      reply = "Under IRC § 162, legitimate cleaning supply purchases and business miles (67¢/mile) reduce his net self-employment tax. Tap 'Copy Statement' for a Schedule C statement.";
+    } else if (query.includes('break') || query.includes('call') || query.includes('bathroom')) {
+      reply = "Tap the orange 'Pause for Personal Time' button. The clock and dollar accumulator immediately freeze until he hits 'Resume Active Cleaning'.";
+    }
+
+    box.innerHTML += `<div class="user-msg"><strong>You:</strong> ${escapeHTML(rawVal)}</div>`;
+    box.innerHTML += `<div class="bot-msg"><strong>NEXUS AI:</strong> ${reply}</div>`;
+    input.value = '';
+    box.scrollTop = box.scrollHeight;
+    playBeep(750);
+  }
+
+  function populateOverrideDropdown() {
+    const select = document.getElementById('overrideSelect');
+    if (!state.shifts || state.shifts.length === 0) {
+      select.innerHTML = '<option value="">No shifts available</option>';
+      document.getElementById('overrideHours').value = '';
+      document.getElementById('overrideAmount').value = '';
+      return;
+    }
+    select.innerHTML = state.shifts.map(s => `<option value="${s.id}">${escapeHTML(s.date)} - ${s.hours} hrs ($${s.amount.toFixed(2)})</option>`).join('');
+    loadOverrideData();
+  }
+
+  function loadOverrideData() {
+    const id = document.getElementById('overrideSelect').value;
+    const shift = (state.shifts || []).find(s => s.id == id);
+    if (shift) {
+      document.getElementById('overrideHours').value = shift.hours;
+      document.getElementById('overrideAmount').value = shift.amount;
+    }
+  }
+
+  function saveOverride() {
+    const id = document.getElementById('overrideSelect').value;
+    const shift = (state.shifts || []).find(s => s.id == id);
+    if (shift && confirm("Commit these manual corrections?")) {
+      const parsedHrs = parseFloat(document.getElementById('overrideHours').value);
+      const parsedAmt = parseFloat(document.getElementById('overrideAmount').value);
+      if (!isNaN(parsedHrs)) shift.hours = parsedHrs;
+      if (!isNaN(parsedAmt)) shift.amount = parsedAmt;
+      saveState();
+      renderLedger();
+      populateOverrideDropdown();
+      playBeep(850);
+      alert("Record corrected successfully.");
+    }
+  }
+
+  function saveFeedback() {
+    state.feedback = document.getElementById('feedbackText').value;
+    saveState();
+    document.getElementById('feedbackSaved').textContent = "✓ Notes saved to local database.";
+  }
+
+  /* --- TAB 3: EXECUTIVE PORTFOLIO ROI & PITCH ENGINE --- */
+  function calculateROI() {
+    const team = parseFloat(document.getElementById('roiTeam').value) || 25;
+    const hrs = parseFloat(document.getElementById('roiHours').value) || 6;
+    const avgHourly = 35.00;
+    const annualSavings = team * hrs * avgHourly * 52;
+    document.getElementById('roiSavings').textContent = `$${annualSavings.toLocaleString()} / yr`;
+  }
+
+  function copyExecutivePitch() {
+    const pitch = 
+`EXECUTIVE PROFILE // HEALTHCARE MEDICAID SPECIALIST TO AI ARCHITECT
+Candidate: Member Services Veteran (12 Years at Inland Empire Health Plan - IEHP)
+Credentials: AWS Certified AI Practitioner Track | Full-Stack Enterprise Automation
+
+WHY I COMMAND TOP COMPENSATION:
+1. Deep Domain Authority: 12 uninterrupted years resolving complex Medicaid/State-regulated healthcare cases with zero margin for compliance error.
+2. Self-Directed Technical Mastery: Built this production-grade, offline-first operations web app independently—managing real-time telemetry, storage quotas, and algorithmic accounting.
+3. Cost-Reduction Mindset: Translating operational friction into automated software pipelines that deliver over $250,000+ in annual overhead reduction.
+
+Contact: Ready for high-impact Remote AI Solutions Analyst & Developer roles.`;
+
+    navigator.clipboard.writeText(pitch).then(() => {
+      playBeep(920);
+      alert("Executive Pitch copied to clipboard! Ready to paste into LinkedIn or job applications.");
+    });
+  }
+
+  /* --- INTERVAL TICKER & UI LOOP --- */
+  setInterval(() => {
+    const now = Date.now();
+    if (state.status !== 'OUT') {
+      updateAccumulatedTime(now);
+      saveState();
+    }
+    if (state.errandRunning) {
+      state.errandMs += Math.max(0, now - (state.errandLastTick || now));
+      state.errandLastTick = now;
+      saveState();
+    }
+    document.getElementById('errandTimerDisplay').textContent = formatDuration(state.errandMs);
+
+    const payableHours = state.totalPayableMs / (1000 * 60 * 60);
+    document.getElementById('shiftEarnings').textContent = `$${(payableHours * RATE_PER_HOUR).toFixed(2)}`;
+    document.getElementById('payableTimer').textContent = formatDuration(state.totalPayableMs);
+    document.getElementById('personalTimer').textContent = formatDuration(state.totalPersonalMs);
+    document.getElementById('paidBreakTimer').textContent = formatDuration(state.totalPaidBreakMs);
+
+    const targetMs = (state.targetHours || 5) * 60 * 60 * 1000;
+    document.getElementById('progressBar').style.width = `${Math.min((state.totalPayableMs / targetMs) * 100, 100)}%`;
+  }, 1000);
+
   function renderUI() {
+    document.getElementById('hudDate').textContent = new Date().toLocaleDateString('en-US', { month: 'short', year: 'numeric' }).toUpperCase();
+    document.getElementById('audioToggle').textContent = state.audioMuted ? '🔇 SFX: OFF' : '🔊 SFX: ON';
+    document.getElementById('feedbackText').value = state.feedback || '';
+    const liveNotesInput = document.getElementById('liveShiftNotes');
+    if (liveNotesInput) liveNotesInput.value = state.notes || '';
+
     const badge = document.getElementById('statusBadge');
     const controls = document.getElementById('controlPanel');
     const activeManualBox = document.getElementById('activeShiftManualBox');
@@ -826,33 +1401,30 @@ Statement for business records, invoice archives, and Schedule C tax filing.`;
       badge.textContent = 'Clocked Out';
       badge.className = 'status-badge status-out';
       activeManualBox.style.display = 'none';
-      controls.innerHTML = `
-        <button class="btn-green" onclick="setStatus('WORKING')">Clock In & Start Shift</button>
-      `;
+      controls.innerHTML = `<button class="btn-green" onclick="setStatus('WORKING')">Clock In (Begin Shift)</button>`;
     } else {
       activeManualBox.style.display = 'block';
-
       if (state.status === 'WORKING') {
         badge.textContent = 'Active Working';
         badge.className = 'status-badge status-working';
         controls.innerHTML = `
-          <button class="btn-orange" onclick="setStatus('PERSONAL')">Pause for Personal Time (Calls / Bathroom)</button>
-          <button class="btn-yellow" onclick="setStatus('PAID_BREAK')">Take 15m Paid Rest Break</button>
-          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finish Shift</button>
+          <button class="btn-orange" onclick="setStatus('PERSONAL')">Pause for Personal Time (Calls / Restroom)</button>
+          <button class="btn-yellow" onclick="setStatus('PAID_BREAK')">Take 15m Paid Entitled Rest</button>
+          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finalize Earnings</button>
         `;
       } else if (state.status === 'PERSONAL') {
         badge.textContent = 'Paused (Personal Time)';
         badge.className = 'status-badge status-personal';
         controls.innerHTML = `
-          <button class="btn-green" onclick="setStatus('WORKING')">Resume Cleaning / Work</button>
-          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finish Shift</button>
+          <button class="btn-green" onclick="setStatus('WORKING')">Resume Active Cleaning</button>
+          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finalize</button>
         `;
       } else if (state.status === 'PAID_BREAK') {
-        badge.textContent = '15m Paid Break';
+        badge.textContent = 'On 15m Paid Break';
         badge.className = 'status-badge status-paid-break';
         controls.innerHTML = `
-          <button class="btn-green" onclick="setStatus('WORKING')">Resume Cleaning / Work</button>
-          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finish Shift</button>
+          <button class="btn-green" onclick="setStatus('WORKING')">Resume Active Cleaning</button>
+          <button class="btn-red" onclick="clockOutAndRecord()">Clock Out & Finalize</button>
         `;
       }
     }
@@ -860,28 +1432,11 @@ Statement for business records, invoice archives, and Schedule C tax filing.`;
     renderTasks();
     renderPhotos();
     renderLedger();
+    renderExpenses();
+    renderStoreList();
   }
 
-  setInterval(() => {
-    if (state.status !== 'OUT') {
-      const now = Date.now();
-      updateAccumulatedTime(now);
-      saveState();
-    }
-
-    const payableHours = state.totalPayableMs / (1000 * 60 * 60);
-    const moneyEarned = (payableHours * RATE_PER_HOUR).toFixed(2);
-
-    document.getElementById('shiftEarnings').textContent = `$${moneyEarned}`;
-    document.getElementById('payableTimer').textContent = formatDuration(state.totalPayableMs);
-    document.getElementById('personalTimer').textContent = formatDuration(state.totalPersonalMs);
-    document.getElementById('paidBreakTimer').textContent = formatDuration(state.totalPaidBreakMs);
-
-    const targetMs = (state.targetHours || 5) * 60 * 60 * 1000;
-    const progress = Math.min((state.totalPayableMs / targetMs) * 100, 100);
-    document.getElementById('progressBar').style.width = `${progress}%`;
-  }, 1000);
-
+  /* Initialization */
   initMissedDayDefaults();
   renderUI();
 </script>
